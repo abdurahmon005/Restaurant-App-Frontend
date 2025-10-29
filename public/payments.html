@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'lovlar - Restoran</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🍽️ Restoran</h1>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="products.html" class="nav-link">Mahsulotlar</a></li>
+                <li><a href="orders.html" class="nav-link">Buyurtmalar</a></li>
+                <li><a href="payments.html" class="nav-link active">To'lovlar</a></li>
+                <li><a href="customers.html" class="nav-link">Mijozlar</a></li>
+                <li><a href="login.html" class="nav-link">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>To'lovlar</h1>
+            <p>Buyurtmalar uchun to'lovlarni qabul qilish</p>
+        </div>
+
+        <div class="payment-layout">
+            <div class="payment-form-section">
+                <div class="card">
+                    <h2>To'lov qilish</h2>
+                    <div class="form-group">
+                        <label>Buyurtmani tanlang</label>
+                        <select id="orderSelect" class="select">
+                            <option value="">Buyurtmani tanlang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To'lov turi</label>
+                        <select id="paymentMethod" class="select">
+                            <option value="cash">Naqd pul</option>
+                            <option value="card">Plastik karta</option>
+                            <option value="transfer">O'tkazma</option>
+                        </select>
+                    </div>
+                    <div id="orderSummary" class="order-summary" style="display: none;">
+                        <h3>Buyurtma ma'lumotlari</h3>
+                        <div class="summary-row">
+                            <span>Stol:</span>
+                            <strong id="summaryTable">-</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Mijoz:</span>
+                            <strong id="summaryCustomer">-</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Mahsulotlar:</span>
+                            <strong id="summaryItems">-</strong>
+                        </div>
+                        <div class="summary-total">
+                            <span>Jami summa:</span>
+                            <strong id="summaryTotal">0 so'm</strong>
+                        </div>
+                    </div>
+                    <button id="submitPayment" class="btn btn-success btn-block" disabled>To'lovni amalga oshirish</button>
+                </div>
+            </div>
+
+            <div class="pending-orders-section">
+                <div class="card">
+                    <h2>To'lanmagan buyurtmalar</h2>
+                    <div id="pendingOrdersList" class="pending-orders-list">
+                        <div class="loading">Yuklanmoqda...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="api.js"></script>
+    <script src="payments.js"></script>
+</body>
+</html>

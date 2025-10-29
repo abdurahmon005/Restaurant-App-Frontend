@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Restoran</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🍽️ Restoran</h1>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="products.html" class="nav-link">Mahsulotlar</a></li>
+                <li><a href="orders.html" class="nav-link">Buyurtmalar</a></li>
+                <li><a href="payments.html" class="nav-link">To'lovlar</a></li>
+                <li><a href="customers.html" class="nav-link">Mijozlar</a></li>
+                <li><a href="admin.html" class="nav-link active">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Admin Panel</h1>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('categories')">Kategoriyalar</button>
+            <button class="tab-btn" onclick="switchTab('products')">Mahsulotlar</button>
+        </div>
+
+        <!-- Categories Tab -->
+        <div id="categoriesTab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Kategoriyalar</h2>
+                    <button onclick="openCategoryDialog()" class="btn btn-primary">+ Yangi kategoriya</button>
+                </div>
+                <div id="categoriesList" class="admin-list">
+                    <div class="loading">Yuklanmoqda...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="productsTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Mahsulotlar</h2>
+                    <button onclick="openProductDialog()" class="btn btn-primary">+ Yangi mahsulot</button>
+                </div>
+                <div id="productsList" class="admin-list">
+                    <div class="loading">Yuklanmoqda...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Category Dialog -->
+    <div id="categoryDialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="categoryDialogTitle">Yangi kategoriya</h2>
+                <button class="modal-close" onclick="closeCategoryDialog()">&times;</button>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label>Nomi</label>
+                    <input type="text" id="categoryName" class="input" required>
+                </div>
+                <div class="form-group">
+                    <label>Tavsif</label>
+                    <textarea id="categoryDescription" class="input" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeCategoryDialog()" class="btn btn-secondary">Bekor qilish</button>
+                    <button type="submit" class="btn btn-primary">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Dialog -->
+    <div id="productDialog" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productDialogTitle">Yangi mahsulot</h2>
+                <button class="modal-close" onclick="closeProductDialog()">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Nomi</label>
+                    <input type="text" id="productName" class="input" required>
+                </div>
+                <div class="form-group">
+                    <label>Tavsif</label>
+                    <textarea id="productDescription" class="input" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Narxi (so'm)</label>
+                    <input type="number" id="productPrice" class="input" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Kategoriya</label>
+                    <select id="productCategory" class="select" required>
+                        <option value="">Tanlang</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="productAvailable" checked>
+                        Mavjud
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeProductDialog()" class="btn btn-secondary">Bekor qilish</button>
+                    <button type="submit" class="btn btn-primary">Saqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

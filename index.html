@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Boshqaruv Tizimi</title>
+    <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🍽️ Restoran</h1>
+            <ul class="nav-menu">
+                <li><a href="/public/index-vanilla.html" class="nav-link active">Bosh sahifa</a></li>
+                <li><a href="/public/products.html" class="nav-link">Mahsulotlar</a></li>
+                <li><a href="/public/orders.html" class="nav-link">Buyurtmalar</a></li>
+                <li><a href="/public/payments.html" class="nav-link">To'lovlar</a></li>
+                <li><a href="/public/customers.html" class="nav-link">Mijozlar</a></li>
+                <li><a href="/public/login.html" class="nav-link">Admin</a></li>
+                <!-- <li><a href="admin.html" class="nav-link">Admin</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Restoran Boshqaruv Tizimi</h1>
+            <p>Restoraningizni samarali boshqaring</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <h3>Faol buyurtmalar</h3>
+                <p class="stat-value" id="activeOrders">0</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>Kunlik daromad</h3>
+                <p class="stat-value" id="dailyRevenue">0 so'm</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>Jami mijozlar</h3>
+                <p class="stat-value" id="totalCustomers">0</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🍔</div>
+                <h3>Mahsulotlar</h3>
+                <p class="stat-value" id="totalProducts">0</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2>Tezkor harakatlar</h2>
+            <div class="action-buttons">
+                <a href="/public/orders.html" class="btn btn-primary">Yangi buyurtma</a>
+                <a href="/public/products.html" class="btn btn-secondary">Mahsulotlar</a>
+                <a href="/public/payments.html" class="btn btn-success">To'lovlar</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="./public/api.js"></script>
+    <script src="./public/dashboard.js"></script>
+</body>
+</html>

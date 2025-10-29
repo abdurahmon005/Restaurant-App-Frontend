@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar - Restoran</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🍽️ Restoran</h1>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="products.html" class="nav-link active">Mahsulotlar</a></li>
+                <li><a href="orders.html" class="nav-link">Buyurtmalar</a></li>
+                <li><a href="payments.html" class="nav-link">To'lovlar</a></li>
+                <li><a href="customers.html" class="nav-link">Mijozlar</a></li>
+                <li><a href="login.html" class="nav-link">Admin</a></li>
+                <!-- <li><a href="admin.html" class="nav-link">Admin</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Mahsulotlar</h1>
+                <p>Restoran menyusi va mahsulotlar ro'yxati</p>
+            </div>
+            <div class="header-info">
+                <span>📦 Jami: <strong id="totalCount">0</strong> mahsulot</span>
+            </div>
+        </div>
+
+        <div class="filters-card">
+            <div class="filter-group">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Mahsulot nomi bo'yicha qidiruv..." class="input">
+                </div>
+                <div class="select-wrapper">
+                    <select id="categoryFilter" class="select">
+                        <option value="">Barcha kategoriyalar</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="productsGrid" class="products-grid">
+            <div class="loading">Yuklanmoqda...</div>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📦</div>
+            <h3>Mahsulot topilmadi</h3>
+            <p>Qidiruv so'zini o'zgartiring yoki boshqa kategoriya tanlang.</p>
+        </div>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>

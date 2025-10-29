@@ -1,0 +1,50 @@
+ 
+<!DOCTYPE html>
+<html lang="uz">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Boshqaruv Tizimi</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">🍽️ Restoran</h1>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="products.html" class="nav-link">Mahsulotlar</a></li>
+                <li><a href="orders.html" class="nav-link">Buyurtmalar</a></li>
+                <li><a href="payments.html" class="nav-link">To'lovlar</a></li>
+                <li><a href="customers.html" class="nav-link">Mijozlar</a></li>
+                <li><a href="login.html" class="nav-link active">Admin</a></li>
+                <!-- <li><a href="admin.html" class="nav-link">Admin</a></li> -->
+            </ul>
+        </div>
+    </nav>
+    
+      <main class="box">
+          <form id="loginForm" autocomplete="off">
+            <h2>Adminga o'tish</h2>
+            <div class="inputBox">
+              <input type="text" id="username" name="username" required="required">
+              <span>Loginni kiriting</span>
+              <i></i>
+            </div>
+            <div class="inputBox">
+              <input type="password" id="password" name="password" required="required">
+              <span>Parolni kiriting</span>
+              <i></i>
+            </div>
+            <div class="links">
+              <a href="#">Parolni unutdingizmi ?</a>
+              <a href="#">Ro'yhatdan o'tish</a>
+            </div>
+            <input type="submit" value="Kirish">
+          </form>
+      </main>
+    
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
